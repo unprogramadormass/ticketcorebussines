@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketCore | Gestión de Incidencias IT para Empresas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0066FF;
+            --dark: #000000;
+            --dark-card: #0A0A0A;
+            --white: #FFFFFF;
+            --gray: #F2F2F2;
+            --text-muted: #808080;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+        /* --- Navegación Minimalista --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 10%; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.6rem; letter-spacing: -1.5px; }
+        .logo span { color: var(--accent); }
+
+        /* --- Hero Section (Efecto de Prestigio) --- */
+        .hero {
+            padding: 100px 10% 150px; text-align: center;
+            background: radial-gradient(circle at 50% 100%, #e6f0ff 0%, #ffffff 50%);
+        }
+        .hero-tag {
+            background: var(--dark); color: white; padding: 8px 16px; 
+            border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+        }
+        .hero h1 { font-size: 5rem; font-weight: 800; line-height: 0.9; margin: 30px 0; letter-spacing: -4px; }
+        .hero p { font-size: 1.4rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 50px; }
+
+        /* --- Botones --- */
+        .btn-main {
+            background: var(--accent); color: white; padding: 20px 45px;
+            text-decoration: none; border-radius: 5px; font-weight: 700;
+            font-size: 1rem; transition: 0.4s; display: inline-block;
+        }
+        .btn-main:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,102,255,0.3); }
+
+        /* --- Grid Técnico (Basado en tu SQL) --- */
+        .tech-section { background: var(--dark); color: white; padding: 120px 10%; }
+        .grid-tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; background: #222; border: 1px solid #222; }
+        .tech-card { background: var(--dark-card); padding: 60px 40px; transition: 0.3s; }
+        .tech-card:hover { background: #111; }
+        .tech-card h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--accent); }
+        .tech-card p { color: #888; font-weight: 300; }
+
+        /* --- Sección Personalización (Cruce de Datos) --- */
+       /* --- Sección Personalización (Mejorada para Imágenes Reales) --- */
+        .custom-section { 
+            padding: 120px 10%; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+            align-items: center; 
+        }
+
+        .custom-image { 
+            width: 100%;
+            /* Eliminamos el aspect-ratio fijo para que la imagen mande */
+            position: relative; 
+            border-radius: 12px;
+            background: #fff;
+            /* Añadimos una sombra tipo Apple/SaaS para resaltar la captura */
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.25), 0 18px 36px -18px rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,0,0,0.1);
+            line-height: 0; /* Evita espacios extra debajo de la imagen */
+            overflow: hidden;
+        }
+
+        .custom-image img { 
+            width: 100%; 
+            height: auto; /* El alto se ajusta solo para mostrar toda la imagen */
+            display: block;
+            /* Eliminamos grayscale(100%) para que tu sistema luzca sus colores reales */
+            filter: none; 
+            transition: transform 0.5s ease;
+        }
+
+        /* Efecto opcional: La imagen se agranda un poco al pasar el mouse */
+        .custom-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .custom-image::before { 
+            content: "SYSTEM_PREVIEW_ACTIVE"; 
+            position: absolute; 
+            top: -25px; 
+            left: 0; 
+            font-family: 'Space Grotesk'; 
+            font-size: 0.65rem; 
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+        
+        .custom-text h2 { font-size: 3rem; font-weight: 800; letter-spacing: -2px; margin-bottom: 30px; }
+        .custom-list { list-style: none; }
+        .custom-list li { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .custom-list li::before { content: "→"; color: var(--accent); margin-right: 15px; font-weight: 800; }
+
+        /* --- Formulario de Alta Conversión --- */
+        .contact-container {
+            padding: 120px 10%; background: var(--gray);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .form-box {
+            width: 100%; max-width: 800px; background: white; padding: 60px;
+            border-radius: 4px; box-shadow: 0 40px 80px rgba(0,0,0,0.05);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select, textarea {
+            width: 100%; padding: 18px; border: 1px solid #ddd; font-family: inherit; font-size: 1rem;
+            margin-bottom: 10px; transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent); outline: none; }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .custom-section { grid-template-columns: 1fr; gap: 50px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">TICKET<span>CORE</span></div>
+        <div style="font-family: 'Space Grotesk'; font-size: 0.8rem; font-weight: 700;">SYSTEM_STATUS: <span style="color: #00FF85;">ONLINE</span></div>
+    </nav>
+
+    <header class="hero">
+        <span class="hero-tag">INFRAESTRUCTURA IT ENTERPRISE</span>
+        <h1>Eficiencia sin <br>concesiones.</h1>
+        <p>Software de Help Desk de alto rendimiento diseñado para centralizar, automatizar y escalar el soporte técnico de nivel corporativo.</p>
+        <a href="#demo" class="btn-main">OBTENER DEMOSTRACIÓN TÉCNICA</a>
+    </header>
+
+    <section class="tech-section">
+        <div style="margin-bottom: 80px;">
+            <h2 style="font-size: 3rem; letter-spacing: -2px;">Arquitectura de Datos Robusta</h2>
+            <p style="color: #666; max-width: 600px; margin-top: 20px;">Nuestro motor de base de datos SQL gestiona miles de incidencias mediante disparadores automatizados para un control absoluto.</p>
+        </div>
+        
+        <div class="grid-tech">
+            <div class="tech-card">
+                <h3>Multi-Rol Jerárquico</h3>
+                <p>Niveles de acceso definidos para Administrador, Agente, Supervisor y niveles Operativos. Seguridad total de la información.</p>
+            </div>
+            <div class="tech-card">
+                <h3>Control por Sucursales</h3>
+                <p>Segmentación geográfica de tickets. Gestión nativa de múltiples ubicaciones y departamentos.</p>
+            </div>
+            <div class="tech-card">
+                <h3>SLA y Priorización</h3>
+                <p>Algoritmos de prioridad (Crítica, Alta, Media, Baja) con seguimiento de tiempo de resolución en tiempo real.</p>
+            </div>
+            <div class="tech-card">
+                <h3>Historial Inmutable</h3>
+                <p>Trazabilidad completa de cada movimiento, cambio de estado y comentario en la incidencia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="custom-section">
+        <div class="custom-image">
+            <img src="dashboard.png" alt="Vista previa del Sistema de Tickets">
+        </div>
+        <div class="custom-text">
+            <h2>Personalización <br>sin límites.</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">A diferencia de las soluciones cerradas, TicketCore es un sistema maleable adaptado a su flujo de negocio.</p>
+            <ul class="custom-list">
+                <li><strong>On-Premise:</strong> Venta de licencia vitalicia para control total de datos.</li>
+                <li><strong>SaaS:</strong> Renta mensual escalable para equipos en crecimiento.</li>
+                <li><strong>Custom Code:</strong> Habilitación y deshabilitación de secciones a medida.</li>
+                <li><strong>Activation Keys:</strong> Sistema de códigos de activación para licenciamiento seguro.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="contact-container" id="demo">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: 3.5rem; letter-spacing: -3px; font-weight: 800;">Agende una Consultoría</h2>
+            <p style="color: var(--text-muted);">Configure su entorno de prueba con uno de nuestros ingenieros.</p>
+        </div>
+
+        <div class="form-box">
+            <form>
+                <div class="form-grid">
+                    <div>
+                        <label style="font-size: 0.8rem; font-weight: 700; color: #999;">NOMBRE COMPLETO</label>
+                        <input type="text" placeholder="Ing. Roberto Pérez" required>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; font-weight: 700; color: #999;">EMPRESA</label>
+                        <input type="text" placeholder="Empresa Tech S.A." required>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <label style="font-size: 0.8rem; font-weight: 700; color: #999;">INTERÉS COMERCIAL</label>
+                    <select>
+                        <option>Adquisición de Licencia Vitalicia (Venta)</option>
+                        <option>Suscripción de Infraestructura (Renta)</option>
+                        <option>Proyecto de Desarrollo Personalizado</option>
+                    </select>
+                </div>
+                <div style="margin-top: 20px;">
+                    <label style="font-size: 0.8rem; font-weight: 700; color: #999;">REQUERIMIENTOS ESPECÍFICOS</label>
+                    <textarea rows="4" placeholder="Describa el volumen de usuarios y áreas a cubrir..."></textarea>
+                </div>
+                <button type="submit" class="btn-main" style="width: 100%; border: none; cursor: pointer; margin-top: 20px;">INICIAR PROCESO DE EVALUACIÓN</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="padding: 80px 10%; background: var(--dark); color: #555; text-align: center; font-size: 0.8rem;">
+        <p>&copy; 2026 TicketCore Enterprise Systems. Desarrollado para el Control Total de Infraestructura IT.</p>
+    </footer>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+        apiKey: "AIzaSyBlXqQ10nDYp2oHqvlzD_vl3VyZT505gYA",
+        authDomain: "ticketcore-eb7f7.firebaseapp.com",
+        projectId: "ticketcore-eb7f7",
+        storageBucket: "ticketcore-eb7f7.firebasestorage.app",
+        messagingSenderId: "739287795665",
+        appId: "1:739287795665:web:b9ac7a9310af87e07b02f0",
+        measurementId: "G-4ZM1Y4YFBT"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // 1. Bloquear el botón para evitar duplicados
+            const submitBtn = form.querySelector(".btn-main");
+            const originalText = submitBtn.innerText;
+            
+            submitBtn.innerText = "ENVIANDO...";
+            submitBtn.style.opacity = "0.5";
+            submitBtn.style.pointerEvents = "none";
+
+            // Mostrar una alerta de carga (opcional pero muy profesional)
+            Swal.fire({
+                title: 'Procesando solicitud',
+                text: 'Estamos registrando su requerimiento...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // 2. Captura y limpieza básica
+            const payload = {
+                nombre: form.querySelector("input[placeholder='Ing. Roberto Pérez']").value.trim(),
+                empresa: form.querySelector("input[placeholder='Empresa Tech S.A.']").value.trim(),
+                interes: form.querySelector("select").value,
+                requerimientos: form.querySelector("textarea").value.trim(),
+                fecha: new Date()
+            };
+
+            try {
+                await addDoc(collection(db, "leads"), payload);
+                
+                // 3. Alerta de Éxito con SweetAlert
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Solicitud Recibida!',
+                    text: 'Un ingeniero de TicketCore se pondrá en contacto con usted a la brevedad.',
+                    confirmButtonColor: '#0066FF', // Color acorde a tu marca
+                    confirmButtonText: 'Entendido'
+                });
+
+                form.reset();
+            } catch (error) {
+                console.error("Error crítico de seguridad/red:", error);
+                
+                // 4. Alerta de Error con SweetAlert
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error de conexión',
+                    text: 'No pudimos procesar su solicitud. Por favor, intente más tarde.',
+                    confirmButtonColor: '#000000'
+                });
+            } finally {
+                // 5. Restaurar botón
+                submitBtn.innerText = originalText;
+                submitBtn.style.opacity = "1";
+                submitBtn.style.pointerEvents = "auto";
+            }
+        });
+
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>
